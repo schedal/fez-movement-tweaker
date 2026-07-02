@@ -1,0 +1,52 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!-- FEZ/FNA target .NET Framework 4.x -->
+    <TargetFramework>net452</TargetFramework>
+    <AssemblyName>MovementTweaker</AssemblyName>
+    <RootNamespace>MovementTweaker</RootNamespace>
+    <LangVersion>latest</LangVersion>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <DebugType>portable</DebugType>
+
+    <!--
+      Path to your FEZ install (the folder that contains FEZ.exe, FezEngine.dll, FNA.dll).
+      Default is the usual Steam location on Windows. Override on the command line if yours differs:
+        dotnet build -c Release -p:FezDir="D:\Games\Steam\steamapps\common\FEZ"
+    -->
+    <FezDir Condition="'$(FezDir)' == ''">C:\Program Files (x86)\Steam\steamapps\common\FEZ</FezDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="src\**\*.cs" />
+  </ItemGroup>
+
+  <!-- Supplies net452 reference assemblies so `dotnet build` works without Visual Studio installed. -->
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+  </ItemGroup>
+
+  <!-- Reference the game's assemblies. Private=false => do NOT copy them into the output (ship only our DLL). -->
+  <ItemGroup>
+    <Reference Include="FNA">
+      <HintPath>$(FezDir)\FNA.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="FEZ">
+      <HintPath>$(FezDir)\FEZ.exe</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="FezEngine">
+      <HintPath>$(FezDir)\FezEngine.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <!-- After building, drop Metadata.xml next to the DLL so the output folder is a ready-to-install mod. -->
+  <Target Name="CopyModMetadata" AfterTargets="Build">
+    <Copy SourceFiles="Metadata.xml" DestinationFolder="$(OutDir)" SkipUnchangedFiles="true" />
+    <Message Importance="high" Text="Mod built. Copy the contents of '$(OutDir)' into &lt;FEZ&gt;\Mods\MovementTweaker\ (MovementTweaker.dll + Metadata.xml)." />
+  </Target>
+
+</Project>

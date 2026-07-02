@@ -1,0 +1,10 @@
+<Metadata>
+   <Name>MovementTweaker</Name>
+   <Description>Live-tune airborne control (keys 1/2) and horizontal acceleration (keys 3/4) while playing.</Description>
+   <Author>seb</Author>
+   <Version>1.0</Version>
+   <LibraryName>MovementTweaker.dll</LibraryName>
+   <Dependencies>
+      <DependencyInfo Name="HAT" MinimumVersion="2.0"/>
+   </Dependencies>
+</Metadata>
